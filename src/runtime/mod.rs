@@ -105,7 +105,7 @@ impl InferenceSession {
                 }
             }
 
-            println!("Running operator: {:#?}", node);
+            println!("Running operator: {:#?} / {:?}", node.name, node.op_type);
             // Dispatch to operator using the registry
             let op = self.registry.get(&node.op_type)
                 .ok_or_else(|| anyhow::anyhow!("Unsupported operator: {}", node.op_type))?;

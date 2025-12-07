@@ -1,4 +1,5 @@
-data
+examples/mnist/data/*
+!examples/mnist/data/mini.parquet
 /target
 **/*.rs.bk
 Cargo.lock

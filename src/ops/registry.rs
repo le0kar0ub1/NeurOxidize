@@ -3,6 +3,9 @@ use crate::ops::operator::Operator;
 use crate::ops::add::Add;
 use crate::ops::relu::Relu;
 use crate::ops::conv::Conv;
+use crate::ops::maxpool::MaxPool;
+use crate::ops::reshape::Reshape;
+use crate::ops::matmul::MatMul;
 
 pub struct OpRegistry {
   ops: HashMap<String, Box<dyn Operator + Send + Sync>>,
@@ -16,6 +19,9 @@ impl OpRegistry {
       registry.register("Add", Add);
       registry.register("Relu", Relu);
       registry.register("Conv", Conv);
+      registry.register("MaxPool", MaxPool);
+      registry.register("Reshape", Reshape);
+      registry.register("MatMul", MatMul);
       registry
   }
 
